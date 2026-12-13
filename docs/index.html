@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Michael Walker builds data tools in Bellingham, Washington. Try demand forecasting, job search and pipeline lineage demos."
+    />
+    <title>Michael Walker · Data projects</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="jobs.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="./" class="brand">Michael Walker</a>
+      <nav>
+        <a href="#work">Work</a><button data-note="about">About</button
+        ><button data-note="contact">Contact</button>
+      </nav>
+    </header>
+    <main>
+      <h1>Try my work.</h1>
+      <p class="intro">Interactive demos by Michael Walker.</p>
+      <section id="work" aria-label="Interactive projects">
+        <aside aria-label="Select a project">
+          <a href="#forecast"
+            ><svg viewBox="0 0 24 24">
+              <path d="m2 18 7-7 4 4 9-10m-6 0h6v6" /></svg
+            >Demand forecast</a
+          >
+          <a href="#jobs"
+            ><svg viewBox="0 0 24 24">
+              <rect x="2" y="7" width="20" height="14" rx="2" />
+              <path
+                d="M8 7V4q0-1 1-1h6q1 0 1 1v3M2 12q10 4 20 0M12 12v4"
+              /></svg
+            >Job explorer</a
+          >
+          <a href="#pipeline"
+            ><svg viewBox="0 0 24 24">
+              <rect x="2" y="9" width="6" height="6" rx="1" />
+              <rect x="16" y="2" width="6" height="6" rx="1" />
+              <rect x="16" y="16" width="6" height="6" rx="1" />
+              <path d="M8 12h4V5h4m-4 7v7h4" /></svg
+            >PipelinePanel</a
+          >
+        </aside>
+        <article>
+          <div class="title">
+            <h2>Demand forecast</h2>
+            <small>Sample data</small>
+          </div>
+          <section id="chartPane">
+            <div id="plot">
+              <svg
+                id="chart"
+                role="img"
+                aria-label="Daily demand in units and projected demand"
+              ></svg>
+              <div id="tip"></div>
+            </div>
+            <div class="controls">
+              <label for="weeks">Forecast horizon</label
+              ><input
+                id="weeks"
+                type="range"
+                min="1"
+                max="24"
+                value="8"
+              /><output for="weeks" id="period"></output
+              ><button class="more" data-note="forecast">
+                How I built this ↗
+              </button>
+            </div>
+          </section>
+          <section id="jobPane" hidden>
+            <p>
+              Search a small collection of fictional openings from three hiring
+              platforms.
+            </p>
+            <div class="fields">
+              <input
+                type="search"
+                id="term"
+                placeholder="Search roles or companies"
+                aria-label="Search roles or companies"
+              /><select id="source" aria-label="Hiring platform">
+                <option value="">All platforms</option>
+                <option>Greenhouse</option>
+                <option>Workday</option>
+                <option>Lever</option></select
+              ><label><input type="checkbox" id="remote" /> Remote only</label>
+            </div>
+            <div id="openings"></div>
+            <div class="controls">
+              <output id="count"></output
+              ><button id="clear">Clear filters</button
+              ><button class="more" data-note="jobs">
+                How I built this ↗
+              </button>
+            </div>
+          </section>
+          <section id="pipePane" hidden>
+            <p>Where does a late inventory feed affect the morning plan?</p>
+            <div id="stages"></div>
+            <div id="impact" aria-live="polite"></div>
+            <div class="controls">
+              <label for="delay">Inventory delay</label
+              ><input
+                id="delay"
+                type="range"
+                min="0"
+                max="90"
+                step="5"
+                value="30"
+              /><output for="delay" id="minutes"></output
+              ><button class="more" data-note="pipeline">
+                How I built this ↗
+              </button>
+            </div>
+          </section>
+        </article>
+      </section>
+    </main>
+    <footer>
+      <a href="https://bellingham-monitor.com/">Bellingham Monitor ↗</a
+      ><a href="https://github.com/MSVWalker">GitHub ↗</a
+      ><a href="https://www.linkedin.com/in/msvwalker/">LinkedIn ↗</a>
+    </footer>
+    <dialog aria-labelledby="noteTitle">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2 id="noteTitle"></h2>
+      <div id="note"></div>
+    </dialog>
+  </body>
+</html>
