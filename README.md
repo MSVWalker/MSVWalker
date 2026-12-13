@@ -1,31 +1,41 @@
 # Michael Walker
 
-I build data pipelines and forecasting tools in Bellingham, Washington. My background in demand planning shapes what I build with Python and SQL. One question I like to tackle is how late an inventory feed can arrive before it delays the morning schedule.
+**Analytics Manager · Bellingham, Washington**
 
-[**Explore Bellingham Monitor**](https://bellingham-monitor.com/) · [Try the demos locally](https://github.com/MSVWalker/MSVWalker/blob/main/PROJECTS.md) · [LinkedIn](https://www.linkedin.com/in/msvwalker/)
+I own the sales forecast at a food manufacturer and build the software our team uses to plan production and inventory. I review demand with the CFO and VP of Sales each week. Then I use Python, SQL and optimization models to turn that forecast into decisions about what to make, buy and move.
 
-## Job explorer
+[LinkedIn](https://www.linkedin.com/in/msvwalker/) · [Bellingham Monitor](https://bellingham-monitor.com/) · [Run the demos](https://github.com/MSVWalker/MSVWalker/blob/main/PROJECTS.md)
 
-![Searchable example showing six openings from three hiring platforms](docs/assets/job-explorer.png)
+## What I build
 
-Two employers can use the same posting number. A job can also change titles overnight. How do you keep the new title without losing the other job?
-
-My [Python example](https://github.com/MSVWalker/MSVWalker/blob/main/scripts/build_jobs.py) keys records by platform and posting ID. In this sample, two platforms both use ID 100. Both openings survive, and a later revision updates just one title. The browser lets you filter the result by role, company, platform and remote status.
-
-This is a public demonstration of one part of my private job search dashboard. All six jobs are fictional.
-
-## More projects
-
-| Project | What to try | How it works |
+| Project | Question I wanted to answer | What I built |
 | --- | --- | --- |
-| [Bellingham Monitor](https://bellingham-monitor.com/) | Explore local river conditions and border crossings. | Validated public data snapshots feed a community dashboard. |
-| Demand forecast | Change the planning horizon from one week to 24 weeks. | A linear fit on 90 days of sample demand projects daily units. |
-| PipelinePanel | Delay the inventory feed and watch the report finish time. | A scheduling simulation shows which dependencies can absorb a delay. |
+| Operations Dashboard | How much stock is actually available for production? | A Python and SQL application connecting inventory, production, purchasing and forecasts. |
+| PipelinePanel | Which reports depend on this table, and what happens if a refresh runs late? | A dependency-aware scheduler with data lineage, quality checks and tools for investigating slow queries. |
+| Inventory Allocation Engine | Where should we stage inventory when several warehouses need the same supply? | A linear programming model that ranks competing priorities and recommends transfers. |
+| Sales Forecasting | How do we catch large product-level misses that cancel out in the total? | A planning workbook with forecast revisions, volume error by SKU and monthly revenue reporting. |
 
-![Demand forecast showing daily units, a fitted trend and a selectable forecast horizon](docs/assets/forecast.png)
+I built PipelinePanel as the number of pipelines grew. I wanted to be able to trace a report back to its source without keeping the whole dependency graph in my head.
 
-[Architecture, assumptions and local setup](https://github.com/MSVWalker/MSVWalker/blob/main/PROJECTS.md)
+## Try a small allocation problem
 
-## Beyond the dashboards
+Two warehouses each have eight pallets. Two customers each need eight. Which warehouse should supply each customer?
 
-I also built **Chive Cutter**, a Reddit game awarded Game of the Year. I'm finishing my M.S. in Computer Science at CU Boulder, expected December 2026.
+| Freight per pallet | Customer A | Customer B |
+| --- | ---: | ---: |
+| North | $1 | $2 |
+| South | $3 | $9 |
+
+Taking the cheapest lane first sends North’s stock to A and leaves South to supply B. That costs **$80**. Switching the destinations fills both orders for **$40**.
+
+[Run the Python example](https://github.com/MSVWalker/MSVWalker/blob/main/scripts/allocation.py) with `python3 scripts/allocation.py`. It minimizes unfilled demand first, then freight. Try cutting North’s inventory to five pallets and see which order comes up short.
+
+The examples here use fictional data and independent implementations. The [browser demos](https://github.com/MSVWalker/MSVWalker/blob/main/PROJECTS.md) isolate a scheduling delay, a simple forecasting baseline and a duplicate job posting.
+
+## Outside work
+
+- [Bellingham Monitor](https://bellingham-monitor.com/) brings local river conditions, border crossings and community data together. I run it on a server at home.
+- [Chive Cutter](https://developers.reddit.com/apps/chive-cutter) is a rhythm game I made for r/KitchenConfidential. It passed 100,000 plays and won Game of the Year at Reddit’s 2025 Devvit Awards.
+- [Job Explorer](https://github.com/MSVWalker/MSVWalker/blob/main/scripts/build_jobs.py) grew out of a data problem in my own job search. Two platforms can reuse the same posting ID, and either one can change a title overnight.
+
+![Job Explorer with six fictional openings across three hiring platforms](https://raw.githubusercontent.com/MSVWalker/MSVWalker/main/docs/assets/job-explorer.png)
