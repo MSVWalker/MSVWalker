@@ -1,5 +1,10 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MSVWalker/MSVWalker/main/docs/assets/michael-walker.jpg" width="100%" alt="Michael Walker, Analytics Manager">
+  <a href="https://github.com/MSVWalker/MSVWalker/blob/main/PORTFOLIO.md"><img src="https://raw.githubusercontent.com/MSVWalker/MSVWalker/main/docs/assets/michael-walker.jpg" width="100%" alt="Michael Walker, Analytics Manager"></a>
+</p>
+
+**[Explore my portfolio](https://github.com/MSVWalker/MSVWalker/blob/main/PORTFOLIO.md)** · [Code & demos](https://github.com/MSVWalker/MSVWalker/blob/main/PROJECTS.md) · [LinkedIn](https://www.linkedin.com/in/msvwalker/)
+
+<p align="center">
   <a href="https://github.com/MSVWalker/MSVWalker/blob/main/PROJECTS.md#pipelinepanel"><img src="https://raw.githubusercontent.com/MSVWalker/MSVWalker/main/docs/assets/pipeline.jpg" width="100%" alt="Selected work. PipelinePanel. I built PipelinePanel to schedule jobs and trace reports back to source tables. Demo setup."></a>
   <a href="https://github.com/MSVWalker/MSVWalker/blob/main/scripts/allocation.py"><img src="https://raw.githubusercontent.com/MSVWalker/MSVWalker/main/docs/assets/allocation.jpg" width="100%" alt="Inventory Allocation. My model recommends where to stage about 100,000 totes. See the Python example."></a>
   <a href="https://github.com/MSVWalker/MSVWalker/blob/main/PROJECTS.md#demand-forecast"><img src="https://raw.githubusercontent.com/MSVWalker/MSVWalker/main/docs/assets/forecast.jpg" width="100%" alt="Sales Forecasting. I forecast sales for 700 SKUs and track revenue each month. See the sample model."></a>
